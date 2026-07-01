@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-// import 'package:users/models/data.dart';
-// import 'package:users/widgets/profile_card.dart';
 import 'package:quick_fix/models/data.dart';
 import 'package:quick_fix/widgets/profile_card.dart';
 
@@ -25,12 +23,10 @@ class ProfileList extends StatelessWidget {
         : profiles.where((profile) => profile.category == activeCategory).toList();
 
     return Container(
-      // Padding is adjusted for the new layout.
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Title for the currently selected category.
           Text(
             categoriesData.firstWhere((cat) => cat.id == activeCategory).name,
             style: const TextStyle(
@@ -65,4 +61,4 @@ class ProfileList extends StatelessWidget {
       ),
     );
   }
-}
+}

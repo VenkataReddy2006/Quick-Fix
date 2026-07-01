@@ -1,4 +1,3 @@
-// A new class to model a single review
 class Review {
   final String userName;
   final String userImageUrl;
@@ -34,7 +33,6 @@ class Profile {
   bool isSaved;
   bool isBooked;
 
-  // New fields for more details
   final int yearsExperience;
   final int projectsCompleted;
   final List<String> services;
@@ -65,8 +63,8 @@ final List<Category> categoriesData = [
   Category(id: 'all', name: 'All Services', imagePath: 'assets/all.png'),
   Category(id: 'plumbing', name: 'Plumbing', imagePath: 'assets/plumb.jpg'),
   Category(id: 'electrical', name: 'Electrical', imagePath: 'assets/bulbs.jpg'),
-  Category(id: 'cleaning', name: 'Cleaning', imagePath: 'assets/cleaning.jpg'),
-  Category(id: 'painter', name: 'Painter', imagePath: 'assets/gardening.jpg'),
+  Category(id: 'cleaning', name: 'Deep Cleaning', imagePath: 'assets/deepcleaning.jpg'),
+  Category(id: 'painter', name: 'Painter', imagePath: 'assets/painter.jpg'),
   Category(id: 'carpentry', name: 'Carpentry', imagePath: 'assets/carpentry.jpg'),
   Category(id: 'gardening', name: 'Gardening', imagePath: 'assets/gardening.jpg'),
   Category(id: 'tutor', name: 'Tution', imagePath: 'assets/tutor.jpg'),
@@ -172,4 +170,4 @@ final List<Profile> profilesData = [
       Review(userName: 'Henry Allen', userImageUrl: 'assets/plumbing.jpg', rating: 5, comment: 'Our garden is thriving thanks to Flora\'s regular maintenance.'),
     ], personImage: '- assets/person5.jpg',
   ),
-];
+];

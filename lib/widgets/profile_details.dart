@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart'; // Import the intl package
-//import 'package:quickfixproject/models/data.dart';
+import 'package:intl/intl.dart';
 import 'package:quick_fix/models/data.dart';
 
-// --- UI Constants for a cohesive theme ---
-const kAccentColor = Color(0xFFF97316); // Orange accent
-const kBackgroundColor = Color(0xFFFFF7F5); // A very light cream/orange background
+const kAccentColor = Color(0xFFF97316);
+const kBackgroundColor = Color(0xFFFFF7F5);
 const kTextColor = Color(0xFF1A202C);
 const kGreyColor = Color(0xFF6A7280);
 
 class ProfileDetailScreen extends StatefulWidget {
   final Profile profile;
-  final VoidCallback onBooked; // Callback for when booking is confirmed
+  final VoidCallback onBooked;
 
   const ProfileDetailScreen(
       {super.key, required this.profile, required this.onBooked, required Null Function(dynamic bookingTime) onBookingConfirmed});
@@ -36,11 +34,10 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
     super.dispose();
   }
   
-  // Method to show the booking confirmation dialog
   Future<void> _showConfirmationDialog() async {
     return showDialog<void>(
       context: context,
-      barrierDismissible: false, // User must tap button to close
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -59,7 +56,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
             TextButton(
               child: const Text('OK'),
               onPressed: () {
-                Navigator.of(context).pop(); // Close the dialog
+                Navigator.of(context).pop();
               },
             ),
           ],
@@ -68,7 +65,6 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
     );
   }
 
-  // Method to show the bottom sheet for date and time picking
   void _showBookingSheet() async {
     final bool? bookingConfirmed = await showModalBottomSheet<bool>(
       context: context,
@@ -81,12 +77,10 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
       },
     );
 
-    // If the sheet returns true, it means booking was confirmed
     if (bookingConfirmed == true) {
-      widget.onBooked(); // This calls _toggleSave in main.dart
-      await _showConfirmationDialog(); // Show the confirmation popup
-      // ignore: use_build_context_synchronously
-      Navigator.of(context).pop(); // Go back from the profile detail screen
+      widget.onBooked();
+      await _showConfirmationDialog();
+      Navigator.of(context).pop();
     }
   }
 
@@ -95,7 +89,6 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
     return Scaffold(
       appBar: AppBar(title: Text('Profile'),),
       backgroundColor: kBackgroundColor,
-      // Pass the new _showBookingSheet method to the button
       bottomNavigationBar: _buildBookNowButton(_showBookingSheet),
       body: CustomScrollView(
         slivers: [
@@ -108,8 +101,6 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
     );
   }
   
-  // Unchanged methods are collapsed for brevity, except the button builder
-  
   Widget _buildBookNowButton(VoidCallback onBookPressed) {
     return BottomAppBar(
       elevation: 10,
@@ -117,7 +108,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: ElevatedButton(
-          onPressed: onBookPressed, // Use the passed function
+          onPressed: onBookPressed,
           style: ElevatedButton.styleFrom(
             padding: EdgeInsets.zero,
             shape:
@@ -281,7 +272,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen>
   Widget _buildTabBarContent() {
     return SliverFillRemaining(
       child: Container(
-        color: Colors.white, // Ensures the rest of the content area is white
+        color: Colors.white,
         child: TabBarView(
           controller: _tabController,
           children: [
@@ -324,7 +315,7 @@ Widget _buildAboutTab() {
                    color: Color.fromARGB(255, 133, 191, 249), size: 20),
                const SizedBox(width: 8),
                const Text(
-                 'Starting from ₹499', // Example price
+                 'Starting from ₹499',
                  style: TextStyle(
                    fontSize: 16,
                    fontWeight: FontWeight.bold,
@@ -447,10 +438,8 @@ Widget _buildAboutTab() {
       ],
     );
   }
-  // END OF UNCHANGED METHODS
 }
 
-// Helper class to make the TabBar sticky
 class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   _SliverAppBarDelegate(this._tabBar);
 
@@ -465,7 +454,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
     return Container(
-      color: Colors.white, // Changed from kBackgroundColor for a clean separation
+      color: Colors.white,
       child: _tabBar,
     );
   }
@@ -476,7 +465,6 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   }
 }
 
-// NEW WIDGET FOR THE BOTTOM SHEET
 class BookingConfirmationSheet extends StatefulWidget {
   final String profileName;
   const BookingConfirmationSheet({super.key, required this.profileName});
@@ -578,7 +566,6 @@ class _BookingConfirmationSheetState extends State<BookingConfirmationSheet> {
                     color: Colors.white),
               ),
               onPressed: () {
-                // Return true to signal confirmation
                 Navigator.pop(context, true);
               },
             ),

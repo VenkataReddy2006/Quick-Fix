@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-//import 'package:users/models/data.dart';
 import 'package:quick_fix/models/data.dart';
 
 class CategoryList extends StatelessWidget {
@@ -7,7 +6,6 @@ class CategoryList extends StatelessWidget {
   final String activeCategory;
   final ValueChanged<String> onSelectCategory;
 
-  // CORRECTED: onConfirmBooking has been removed from this constructor
   const CategoryList({
     super.key,
     required this.categories,
@@ -17,7 +15,6 @@ class CategoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The rest of this file remains the same.
     return Container(
       width: 100,
       color: const Color.fromARGB(29, 0, 0, 0),
@@ -75,4 +72,4 @@ class CategoryList extends StatelessWidget {
       ),
     );
   }
-}
+}
