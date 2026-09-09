@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'services/local_storage_service.dart';
 import 'theme/app_theme.dart';
@@ -10,7 +11,6 @@ late LocalStorageService localStorageService;
 final ValueNotifier<ThemeMode> appThemeNotifier = ValueNotifier(
   ThemeMode.light,
 );
-// Force Light Mode only
 final ValueNotifier<int> userUpdateNotifier = ValueNotifier(0);
 final ValueNotifier<String?> bookingFilterNotifier = ValueNotifier<String?>(
   null,
@@ -38,7 +38,12 @@ void main() async {
   }
   // Ignore saved theme for Rapido Light-only mode
   appThemeNotifier.value = ThemeMode.light;
-  runApp(const QuickFixApp());
+  runApp(
+    DevicePreview(
+      enabled: true,
+      builder: (context) => const QuickFixApp(),
+    ),
+  );
 }
 
 class QuickFixApp extends StatelessWidget {
@@ -47,6 +52,8 @@ class QuickFixApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      locale: DevicePreview.locale(context),
+      builder: DevicePreview.appBuilder,
       title: 'QuickFix',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
